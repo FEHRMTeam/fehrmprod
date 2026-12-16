@@ -1,9 +1,11 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { graphql } from 'gatsby';
 
 import Layout from '../components/layout';
 import SEO from '../components/seo';
 import Sidenav from '../components/sidenav';
+import AccordionSections from '../components/accordion-sections';
+import ImageModal from '../components/image-modal';
 
 /*
   This template is for a single page that does not have a date associated with it. For example, an about page.
@@ -13,6 +15,7 @@ const DocumentationPage = ({ data }) => {
   const { pageContent, headerContent, navigation } = data;
   const { frontmatter, html } = pageContent;
   const { navMenuItems } = navigation.frontmatter;
+  const contentRef = useRef(null);
 
   const currPageSideNav = (pageParentName) => {
     return navMenuItems.filter(navMenuItem => navMenuItem.label === pageParentName)[0];
@@ -29,10 +32,18 @@ const DocumentationPage = ({ data }) => {
                 content={currPageSideNav(frontmatter.parent)}
                 currentPage={frontmatter.title} />}
 
-            <main id="main-content"
-              className={"usa-layout-docs__main desktop:grid-col-9 usa-prose " + (frontmatter.title === "Leadership" ? "profile-images" : "test")}
-              dangerouslySetInnerHTML={{ __html: html }}>
-            </main>
+            {frontmatter.accordionSections ? (
+              <main id="main-content" ref={contentRef}
+                className={"usa-layout-docs__main desktop:grid-col-9 " + (frontmatter.title === "Leadership" ? "profile-images" : "")}>
+                <AccordionSections html={html} />
+              </main>
+            ) : (
+              <main id="main-content" ref={contentRef}
+                className={"usa-layout-docs__main desktop:grid-col-9 usa-prose " + (frontmatter.title === "Leadership" ? "profile-images" : "test")}
+                dangerouslySetInnerHTML={{ __html: html }}>
+              </main>
+            )}
+            <ImageModal containerRef={contentRef} content={html} />
           </div>
         </div>
       </div>
@@ -53,6 +64,7 @@ export const pageQuery = graphql`
         title
         sidenav
         parent
+        accordionSections
       }
     }
     headerContent: markdownRemark(
