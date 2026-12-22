@@ -7,6 +7,12 @@ parent: Media
 
 Listen to our Federal Electronic Health Record Modernization (FEHRM) office leaders talk about the FEHRM and the broader health information technology (IT) space.
 
+**Executive Mosaic: Transforming HealthCare: December 2026**
+
+Watch Lance Scott, FEHRM Chief Technology Officer, discuss the growth of the Federal Electronic Health Record (EHR).
+
+[Executive Mosaic: Transforming HealthCare](https://www.youtube.com/@ExecutiveMosaic/shorts)
+
 **GovCIO Media & Research HealthCast: Inside the Federal EHR Modernization Effort: September 2026**
 
 Watch Lance Scott, FEHRM Chief Technology Officer, discuss how the FEHRM coordinates across agencies to improve interoperability, expand the Federal EHR ecosystem, and standardize health information sharing.
